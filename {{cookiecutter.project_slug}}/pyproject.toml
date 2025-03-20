@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "{{ cookiecutter.project_slug }}"
+version = "{{ cookiecutter.version }}"
+description = "{{ cookiecutter.project_description }}"
+readme = "README.md"
+authors = [{ name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" }]
+maintainers = [{ name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" }]
+classifiers = []
+license = { text = "{{ cookiecutter.open_source_license }}" }
+
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+]
+
+
+[project.urls]
+# homepage = "https://" # update this
+
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+
+[tool.setuptools.package-data]
+"*" = ["*.*"]
+
+
+[tool.black]
+line-length = 88
+
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+extend-include = [
+  "tests/*",
+  "docs/*",
+  # "*.ipynb",
+]
+target-version = "py{{ cookiecutter.python_version.replace('.', '') }}"
+show-fixes = true
+
+
+[tool.ruff.lint]
+select = [
+  "I001",   # unsorted-imports
+  "I002",   # missing-required-import
+  "W291",   # trailing-whitespace
+  "W292",   # no-newline-at-end-of-file
+  "ICN001", # invalid import-aliases
+]
+ignore = [ # explicitly ignore some errors
+  "F401", #
+]
+fixable = ["ALL"]
+
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"] # Init files can have unused imports
+"docs/*" = [
+  "E402", # allow imports to appear anywhere in docs
+  "F401", # allow "imported but unused" example code
+  "F811", # allow re-importing the same module, so that cells can stay independent
+  "F841", # allow assignments to variables that are never read -- it's example code
+  # The issues below should be cleaned up when there's time
+  "E722", # allow base imports in notebooks
+]
+
+
+[tool.ruff.lint.flake8-import-conventions.aliases]
+# Declare the default aliases.
+"altair" = "alt"
+"matplotlib.pyplot" = "plt"
+"numpy" = "np"
+"pandas" = "pd"
+"seaborn" = "sns"
+"scipy" = "sp"
+
+
+[tool.ruff.lint.flake8-import-conventions.extend-aliases]
+# Declare a custom alias for the `dask` module.
+"tensorflow" = "tf"
+"streamlit" = "st"
+"dask.dataframe" = "dd"
+
+[tool.mypy]
+python_version = "{{ cookiecutter.python_version }}"
+ignore_missing_imports = true

@@ -1,0 +1,61 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+verbose: true
+repos:
+    - repo: https://github.com/astral-sh/ruff-pre-commit
+      rev: v0.9.1 # Ruff version.
+      hooks:
+          - id: ruff
+            types_or: [python]
+            args: [--fix] # auto fix
+            verbose: true
+            log_file: logs/pre-commit_ruff.log
+          - id: ruff-format
+            types_or: [python]
+            args: [--verbose] # auto format
+            verbose: true
+            log_file: logs/pre-commit_ruff-format.log
+    - repo: local
+      hooks:
+          - id: pytest
+            name: pytest
+            entry: .venv/bin/pytest
+            args:
+                # - --verbose
+                # pytest-html
+                - --html=logs/pytest_report.html
+                - --self-contained-html
+                # # pytest-profiling
+                # - --profile-svg
+                # - --profile
+                # - --pstats-dir=logs/pytest-profile
+                # pytest-cov
+                # - --cov=src
+                # - --cov-append
+                # - --cov-report=html:logs/coverage
+            language: system
+            pass_filenames: false
+            always_run: true
+            verbose: true
+            log_file: logs/pre-commit_pytest.log
+    # - repo: https://github.com/gitleaks/gitleaks
+    #   rev: v8.19.0
+    #   hooks:
+    #       - id: gitleaks
+    # - repo: https://github.com/pre-commit/pre-commit-hooks
+    #   rev: v5.0.0
+    #   hooks:
+    #       - id: trailing-whitespace
+    #       - id: end-of-file-fixer
+    #       - id: detect-private-key
+    #       - id: check-yaml
+    #       - id: check-merge-conflict
+    #       - id: debug-statements
+    #       - id: check-added-large-files
+    #         args: ["--maxkb=1000"]
+    #         exclude: "notebooks"
+    # - repo: https://github.com/pre-commit/mirrors-mypy
+    #   rev: v0.910
+    #   hooks:
+    #       - id: mypy
+    #         args: ["--config-file=pyproject.toml"]

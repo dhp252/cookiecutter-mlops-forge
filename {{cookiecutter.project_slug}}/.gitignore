@@ -1,0 +1,54 @@
+
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+
+# Distribution / packaging
+build/
+dist/
+eggs/
+.eggs/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Log
+*.log
+
+# Folders
+**/output/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# dotenv
+.env
+
+# virtualenv
+env/
+.venv
+venv/
+ENV/
+
+# IDE settings
+.vscode/
+.idea/
+
+# custom ignore by demand
+*_ignore.*
+*_ignore/*
+
+.ruff_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+**/pytest-profile/
+/logs/*
+
+/data/*
+
+!**/.gitkeep
