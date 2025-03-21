@@ -1,4 +1,4 @@
-.PHONY: clean-all clean clean-build clean-pyc clean-test clean-env coverage dist docs help install lint lint/flake8 lint/ruff format serve test test-all
+.PHONY: clean-all clean clean-build clean-pyc clean-test clean-env coverage dist docs help install lint lint/flake8 lint/ruff format serve test test-all validate_data install_with_uv install_uv setup_dev_env
 
 .DEFAULT_GOAL := help
 
@@ -109,31 +109,28 @@ dist: clean
 
 ## install uv if not available
 install_uv:
-	command -v uv >/dev/null 2>&1 || { curl -LsSf https://astral.sh/uv/install.sh | sh; }
+	@command -v uv >/dev/null 2>&1 || { echo "Installing uv..."; curl -LsSf https://astral.sh/uv/install.sh | sh; }
+	@echo "uv is installed"
 
+## setup python environment with uv (preferred method)
+setup_dev_env: clean install_uv
+	@echo "Setting up development environment with uv..."
+	$(UV) venv .venv
+	$(UV) pip install -e ".[dev]"
+	$(UV) pip install pre-commit
+	$(VENV_BIN)/pre-commit install
+	@echo "Development environment setup complete!"
 
-install_msodbcsql18:
-	sudo apt-get install -y odbcinst
-	curl -o msodbcsql18_18.4.1.1-1_amd64.deb https://packages.microsoft.com/ubuntu/24.04/prod/pool/main/m/msodbcsql18/msodbcsql18_18.4.1.1-1_amd64.deb
-	sudo ACCEPT_EULA=Y dpkg -i msodbcsql18_18.4.1.1-1_amd64.deb
-	sudo apt-get install -f
-	rm msodbcsql18_18.4.1.1-1_amd64.deb
-
-## install the package to the active Python's site-packages
+## install the package to the active Python's site-packages (legacy)
 install_with_pip: clean
-	sudo apt install unixodbc -y
-	$(MAKE) -C install_msodbcsql18
+	@echo "Installing with pip (legacy method)..."
 	python -m venv .venv
-	# . .venv/bin/activate &&
 	$(PIP) install --upgrade pip
-	$(PIP) install -r requirements.txt
-	$(PIP) install -e .
+	$(PIP) install -e ".[dev]"
 	$(PRE_COMMIT) install
 
-## install the package with uv
-install_with_uv: clean install_uv
-	$(UV) .venv python -m venv .venv
-	$(UV) .venv .venv/bin/pip install -r requirements.txt
+## install the package with uv (preferred method)
+install_with_uv: setup_dev_env
 
 ## format code using Ruff
 format:
@@ -143,3 +140,7 @@ format:
 serve:
 	docs
 	python -m http.server --directory docs/_build/html
+
+## Validate data with selected tool
+validate_data:
+	python -m src.{{cookiecutter.project_slug}}.data.validate_data --tool=auto

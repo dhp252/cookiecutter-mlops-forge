@@ -2,13 +2,17 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Copy only requirements to cache them in docker layer
-COPY requirements.txt .
+# Install uv
+RUN pip install uv
 
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+# Copy project files
+COPY pyproject.toml README.md ./
+COPY src ./src
 
-# Copy project
+# Install the package and dependencies using uv
+RUN uv pip install .
+
+# Copy the rest of the application
 COPY . .
 
 # Set environment variables

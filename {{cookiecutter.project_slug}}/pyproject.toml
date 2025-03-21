@@ -24,13 +24,16 @@ dependencies = [
     "mlflow>=2.10.0",
     "dvc>=3.30.1",
     "hydra-core>=1.3.2",
-    "streamlit>=1.30.0",
+    {% if cookiecutter.ui_framework == "streamlit" %}"streamlit>=1.30.0",{% endif %}
+    {% if cookiecutter.ui_framework == "gradio" %}"gradio>=4.0.0",{% endif %}
+    {% if cookiecutter.data_quality_tool == "great_expectations" %}"great-expectations>=0.17.23",{% endif %}
+    {% if cookiecutter.data_quality_tool == "pandera" %}"pandera>=0.17.0",{% endif %}
     "fastapi>=0.103.1",
     "uvicorn>=0.23.2",
     "docker>=6.1.3",
-    "great-expectations>=0.17.23",
     "evidently>=0.4.16",
     "tensorflow-data-validation>=1.14.0",
+    "plotly>=5.15.0",
 
     # Deployment
     "python-dotenv>=1.0.0",
@@ -47,6 +50,7 @@ dev = [
     "pre-commit>=3.3.2",
     "mypy>=1.3.0",
     "ruff>=0.0.270",
+    {% if cookiecutter.data_quality_tool != "pandera" %}"pandera>=0.17.0",{% endif %}
 ]
 
 

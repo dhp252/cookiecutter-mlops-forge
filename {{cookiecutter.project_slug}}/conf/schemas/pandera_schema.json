@@ -1,0 +1,19 @@
+{
+  "example_numeric_column": {
+    "nullable": false,
+    "checks": {
+      "in_range": {
+        "min": 0,
+        "max": 100
+      }
+    }
+  },
+  "example_categorical_column": {
+    "nullable": true,
+    "checks": {
+      "isin": {
+        "values": ["A", "B", "C"]
+      }
+    }
+  }
+}

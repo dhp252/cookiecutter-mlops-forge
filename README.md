@@ -1,20 +1,47 @@
-# Cookiecutter Template for {{ cookiecutter.project_name }}
+# Cookiecutter MLOps Project Template
 
-A cookiecutter template for data science and machine learning projects.
+A comprehensive cookiecutter template for data science and machine learning projects with MLOps best practices built-in.
 
 ## Features
 
-- Project structure for data science/ML projects
-- Pre-configured development environment with pytest, pre-commit hooks, etc.
-- Jupyter notebooks for data analysis, modeling and deployment
-- Optional Azure integration
-- Configuration management
+- **Modular Project Structure** - Organized layout for code, data, models, and documentation
+- **Modern Python Tooling**:
+  - Fast dependency management with uv
+  - Type checking with mypy
+  - Code formatting and linting with Ruff
+  - Pre-commit hooks for code quality
 
-## Usage
+- **MLOps Components**:
+  - **Experiment Tracking**: Optional MLflow integration for tracking experiments, metrics, and artifacts
+  - **Data Version Control**: Optional DVC integration for versioning data and models
+  - **Model Serving**: Optional FastAPI-based prediction service with batch processing
+  - **UI Frameworks**: Choose between Streamlit or Gradio for dashboards and model demos
+  - **Data Quality**: Choose between Great Expectations or Pandera for data validation
+  - **Containerization**: Docker and docker-compose for reproducible deployments
+  - **CI/CD**: GitHub Actions workflows for testing and deployment
+
+- **Configuration Management**:
+  - Hydra for hierarchical configuration
+  - Environment-specific settings
+  - Type-safe configurations
+
+- **Development Environment**:
+  - Makefile for common development tasks
+  - Pre-configured pytest setup with coverage
+  - Jupyter notebook templates for exploration, training, and evaluation
+
+## Installation
+
+Make sure you have cookiecutter installed:
 
 ```bash
 pip install cookiecutter
-cookiecutter https://github.com/yourusername/cookiecutter-data-science-template
+```
+
+Then generate a new MLOps project:
+
+```bash
+cookiecutter https://github.com/yourusername/cookiecutter-mlops-template
 ```
 
 ## Project Structure

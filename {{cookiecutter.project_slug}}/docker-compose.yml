@@ -26,15 +26,34 @@ services:
   #     - ./mlruns:/mlruns
   #   command: mlflow server --host 0.0.0.0
 
-  # Uncomment to add Streamlit dashboard
-  # dashboard:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile.dashboard
-  #   ports:
-  #     - "8501:8501"
-  #   volumes:
-  #     - ./:/app
-  #   environment:
-  #     - MLFLOW_TRACKING_URI=http://mlflow:5000
-  #   command: streamlit run src/{{cookiecutter.project_slug}}/dashboard/app.py
+  {% if cookiecutter.ui_framework == "streamlit" %}
+  # Streamlit dashboard
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./:/app
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PORT=8501
+    command: streamlit run src/{{cookiecutter.project_slug}}/dashboard/app.py
+  {% endif %}
+
+  {% if cookiecutter.ui_framework == "gradio" %}
+  # Gradio dashboard
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile.dashboard
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./:/app
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PORT=7860
+    command: python -m src.{{cookiecutter.project_slug}}.dashboard.run_dashboard --framework=gradio
+  {% endif %}
