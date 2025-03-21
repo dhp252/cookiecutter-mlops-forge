@@ -1,0 +1,4 @@
+# Experiment tracking configuration
+name: "{{ cookiecutter.project_slug }}_experiment"
+tracking_uri: "./mlruns"
+register_model: true

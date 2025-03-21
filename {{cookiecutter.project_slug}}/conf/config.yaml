@@ -1,0 +1,10 @@
+# Default configuration
+defaults:
+  - model: default_model
+  - data: default_data
+  - experiment: default_experiment
+  - _self_
+
+# Common parameters
+random_seed: 42
+output_dir: "./output"

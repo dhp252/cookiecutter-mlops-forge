@@ -1,0 +1,5 @@
+# Data configuration
+train_path: "data/processed/train.csv"
+test_path: "data/processed/test.csv"
+target_column: "target"
+test_size: 0.2
