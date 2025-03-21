@@ -7,11 +7,17 @@ PROJECT_DIRECTORY = os.path.realpath(os.path.curdir)
 
 
 def remove_file(filepath):
-    os.remove(os.path.join(PROJECT_DIRECTORY, filepath))
+    """Remove a file if it exists."""
+    full_path = os.path.join(PROJECT_DIRECTORY, filepath)
+    if os.path.exists(full_path):
+        os.remove(full_path)
 
 
 def remove_dir(dirpath):
-    shutil.rmtree(os.path.join(PROJECT_DIRECTORY, dirpath))
+    """Remove a directory if it exists."""
+    full_path = os.path.join(PROJECT_DIRECTORY, dirpath)
+    if os.path.exists(full_path):
+        shutil.rmtree(full_path)
 
 
 if __name__ == "__main__":
@@ -21,33 +27,33 @@ if __name__ == "__main__":
     if "{{ cookiecutter.include_mlflow }}" != "yes":
         # Remove MLflow related files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "conf/experiment")):
-            remove_dir(os.path.join(PROJECT_DIRECTORY, "conf/experiment"))
+            remove_dir("conf/experiment")
 
     if "{{ cookiecutter.include_dvc }}" != "yes":
         # Remove DVC related files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, ".dvc")):
-            remove_dir(os.path.join(PROJECT_DIRECTORY, ".dvc"))
+            remove_dir(".dvc")
 
     if "{{ cookiecutter.include_fastapi }}" != "yes":
         # Remove FastAPI related files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/serve")):
-            remove_dir(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/serve"))
+            remove_dir("src/{{ cookiecutter.project_slug }}/serve")
 
     # Handle UI framework options
     if "{{ cookiecutter.ui_framework }}" == "none":
         # Remove all UI files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard")):
-            remove_dir(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard"))
+            remove_dir("src/{{ cookiecutter.project_slug }}/dashboard")
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "dashboard")):
-            remove_dir(os.path.join(PROJECT_DIRECTORY, "dashboard"))
+            remove_dir("dashboard")
     elif "{{ cookiecutter.ui_framework }}" == "streamlit":
         # Remove Gradio files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard/gradio_app.py")):
-            remove_file(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard/gradio_app.py"))
+            remove_file("src/{{ cookiecutter.project_slug }}/dashboard/gradio_app.py")
     elif "{{ cookiecutter.ui_framework }}" == "gradio":
         # Remove Streamlit files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard/app.py")):
-            remove_file(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard/app.py"))
+            remove_file("src/{{ cookiecutter.project_slug }}/dashboard/app.py")
         # Rename gradio_app.py to app.py
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard/gradio_app.py")):
             os.rename(
@@ -66,37 +72,48 @@ if __name__ == "__main__":
         for file in validate_files:
             file_path = os.path.join(PROJECT_DIRECTORY, file)
             if os.path.exists(file_path):
-                remove_file(file_path)
+                remove_file(file)
     elif "{{ cookiecutter.data_quality_tool }}" == "great_expectations":
         # Remove Pandera files
-        pandera_path = os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate_pandera.py")
-        if os.path.exists(pandera_path):
-            remove_file(pandera_path)
+        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate_pandera.py")):
+            remove_file("src/{{ cookiecutter.project_slug }}/data/validate_pandera.py")
     elif "{{ cookiecutter.data_quality_tool }}" == "pandera":
         # Remove Great Expectations files
-        ge_path = os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate.py")
-        if os.path.exists(ge_path):
-            remove_file(ge_path)
+        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate.py")):
+            remove_file("src/{{ cookiecutter.project_slug }}/data/validate.py")
         # Rename validate_pandera.py to validate.py
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate_pandera.py")):
             os.rename(
                 os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate_pandera.py"),
-                os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate.py")
+                os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard/validate.py")
+                if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/dashboard"))
+                else os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate.py")
             )
 
     if "{{ cookiecutter.include_docker }}" != "yes":
         # Remove Docker related files
-        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "Dockerfile")):
-            remove_file(os.path.join(PROJECT_DIRECTORY, "Dockerfile"))
-        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "docker-compose.yml")):
-            remove_file(os.path.join(PROJECT_DIRECTORY, "docker-compose.yml"))
-        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "dashboard/Dockerfile.dashboard")):
-            remove_file(os.path.join(PROJECT_DIRECTORY, "dashboard/Dockerfile.dashboard"))
+        docker_files = [
+            "Dockerfile",
+            "docker-compose.yml",
+            "dashboard/Dockerfile.dashboard"
+        ]
+        for file in docker_files:
+            if os.path.exists(os.path.join(PROJECT_DIRECTORY, file)):
+                remove_file(file)
 
+    # Handle GitHub Actions
     if "{{ cookiecutter.include_github_actions }}" != "yes":
-        # Remove GitHub Actions related files
+        # Remove GitHub Actions directory and files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, ".github")):
-            remove_dir(os.path.join(PROJECT_DIRECTORY, ".github"))
+            remove_dir(".github")
+        # Ensure these files don't get created in the first place
+        workflow_files = [
+            ".github/workflows/ci.yml",
+            ".github/workflows/cd.yml"
+        ]
+        for file in workflow_files:
+            if os.path.exists(os.path.join(PROJECT_DIRECTORY, file)):
+                remove_file(file)
 
     # Initialize git repository
     try:
