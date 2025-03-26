@@ -6,12 +6,45 @@
   "author_email": "your.email@example.com",
   "version": "0.1.0",
   "python_version": "3.12",
-  "open_source_license": ["Not open source", "MIT", "BSD-3-Clause", "GNU GPL v3.0", "Apache Software License 2.0"],
-  "include_mlflow": ["yes", "no"],
-  "include_dvc": ["yes", "no"],
-  "include_fastapi": ["yes", "no"],
-  "ui_framework": ["streamlit", "gradio", "none"],
-  "data_quality_tool": ["great_expectations", "pandera", "none"],
-  "include_docker": ["yes", "no"],
-  "include_github_actions": ["yes", "no"]
+  "open_source_license": [
+    "Not open source",
+    "MIT",
+    "BSD-3-Clause",
+    "GNU GPL v3.0",
+    "Apache Software License 2.0"
+  ],
+  "include_mlflow": [
+    "yes",
+    "no"
+  ],
+  "include_dvc": [
+    "yes",
+    "no"
+  ],
+  "include_fastapi": [
+    "yes",
+    "no"
+  ],
+  "include_hydra": [
+    "yes",
+    "no"
+  ],
+  "ui_framework": [
+    "streamlit",
+    "gradio",
+    "none"
+  ],
+  "data_quality_tool": [
+    "great_expectations",
+    "pandera",
+    "none"
+  ],
+  "include_docker": [
+    "yes",
+    "no"
+  ],
+  "include_github_actions": [
+    "yes",
+    "no"
+  ]
 }

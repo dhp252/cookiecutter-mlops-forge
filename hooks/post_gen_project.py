@@ -26,7 +26,7 @@ if __name__ == "__main__":
     # Process conditional files based on cookiecutter options
     if "{{ cookiecutter.include_mlflow }}" != "yes":
         # Remove MLflow related files
-        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "conf/experiment")):
+        if "{{ cookiecutter.include_hydra }}" == "yes" and os.path.exists(os.path.join(PROJECT_DIRECTORY, "conf/experiment")):
             remove_dir("conf/experiment")
 
     if "{{ cookiecutter.include_dvc }}" != "yes":
@@ -113,6 +113,26 @@ if __name__ == "__main__":
         ]
         for file in workflow_files:
             if os.path.exists(os.path.join(PROJECT_DIRECTORY, file)):
+                remove_file(file)
+
+    if "{{ cookiecutter.include_hydra }}" != "yes":
+        # Remove Hydra-related files and directories
+        if os.path.exists(os.path.join(PROJECT_DIRECTORY, "conf")):
+            remove_dir("conf")
+
+        # Remove or modify files that depend on Hydra
+        hydra_dependent_files = [
+            "src/{{ cookiecutter.project_slug }}/models/train.py",
+            "src/{{ cookiecutter.project_slug }}/data/validate.py",
+            "src/{{ cookiecutter.project_slug }}/data/validate_pandera.py",
+            "src/{{ cookiecutter.project_slug }}/data/validate_data.py"
+        ]
+
+        for file in hydra_dependent_files:
+            file_path = os.path.join(PROJECT_DIRECTORY, file)
+            if os.path.exists(file_path):
+                # For now, we're just removing these files when Hydra is disabled
+                # A more complete solution would be to provide alternative versions without Hydra
                 remove_file(file)
 
     # Initialize git repository

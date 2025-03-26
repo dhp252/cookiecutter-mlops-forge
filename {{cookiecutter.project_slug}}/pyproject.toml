@@ -8,8 +8,12 @@ name = "{{ cookiecutter.project_slug }}"
 version = "{{ cookiecutter.version }}"
 description = "{{ cookiecutter.project_description }}"
 readme = "README.md"
-authors = [{ name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" }]
-maintainers = [{ name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" }]
+authors = [
+  { name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" },
+]
+maintainers = [
+  { name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" },
+]
 classifiers = []
 license = { text = "{{ cookiecutter.open_source_license }}" }
 
@@ -23,7 +27,7 @@ dependencies = [
     # MLOps
     "mlflow>=2.10.0",
     "dvc>=3.30.1",
-    "hydra-core>=1.3.2",
+    {% if cookiecutter.include_hydra == "yes" %}"hydra-core>=1.3.2",{% endif %}
     {% if cookiecutter.ui_framework == "streamlit" %}"streamlit>=1.30.0",{% endif %}
     {% if cookiecutter.ui_framework == "gradio" %}"gradio>=4.0.0",{% endif %}
     {% if cookiecutter.data_quality_tool == "great_expectations" %}"great-expectations>=0.17.23",{% endif %}
