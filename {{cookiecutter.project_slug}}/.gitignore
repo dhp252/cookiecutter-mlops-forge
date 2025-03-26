@@ -52,3 +52,12 @@ dmypy.json
 /data/*
 
 !**/.gitkeep
+
+# AI tools
+/.roo
+/.rooignore
+/.roomodes
+/.clineignore
+/.clinerules
+/.clinerules/
+/memory-bank
