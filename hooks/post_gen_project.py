@@ -73,6 +73,10 @@ if __name__ == "__main__":
             file_path = os.path.join(PROJECT_DIRECTORY, file)
             if os.path.exists(file_path):
                 remove_file(file)
+        # Remove the data directory if it is empty
+        data_dir = os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data")
+        if os.path.exists(data_dir) and not os.listdir(data_dir):
+            remove_dir(data_dir)
     elif "{{ cookiecutter.data_quality_tool }}" == "great_expectations":
         # Remove Pandera files
         if os.path.exists(os.path.join(PROJECT_DIRECTORY, "src/{{ cookiecutter.project_slug }}/data/validate_pandera.py")):
