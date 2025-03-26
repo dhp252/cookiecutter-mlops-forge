@@ -1,7 +1,10 @@
-
-
-# Byte-compiled / optimized / DLL files
+# Python
+# -------
+# Byte-compiled / optimized files
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
 
 # Distribution / packaging
 build/
@@ -13,42 +16,66 @@ wheels/
 .installed.cfg
 *.egg
 
-# Log
-*.log
+# Python testing
+**/pytest-profile/
 
-# Folders
-**/output/
+# Python tools
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
 
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# dotenv
-.env
-
+# Development Environments
+# -----------------------
 # virtualenv
 env/
 .venv
 venv/
 ENV/
 
-# IDE settings
+# dotenv
+.env
+
+# IDEs and Editors
+# ---------------
+# VSCode
 .vscode/
+
+# JetBrains IDEs
 .idea/
 
-# custom ignore by demand
+# Data and Outputs
+# ---------------
+# Logs
+*.log
+/logs/*
+
+# Data directories
+/data/*
+
+# Output directories
+**/output/
+
+# Jupyter
+# -------
+.ipynb_checkpoints
+
+# Project-specific
+# ---------------
+# Custom ignore patterns
 *_ignore.*
 *_ignore/*
 
-.ruff_cache/
+# AI tools
+/.roo
+/.rooignore
+/.roomodes
+/.clineignore
+/.clinerules
+/.clinerules/
+/memory-bank
 
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-**/pytest-profile/
-/logs/*
-
-/data/*
-
+# Exceptions
+# ----------
+# Keep .gitkeep files
 !**/.gitkeep
