@@ -61,20 +61,10 @@ clean-env: ## remove all virtualenv artifacts
 	rm -rf .venv
 
 style: ## check style with ruff and black
-	@$(MAKE) lint format
-
-## check style with ruff
-lint:
-	$(RUFF) check .
-
-## format code using Ruff
-format:
-	$(RUFF) --fix .
-
+	$(RUFF) check --fix .
 
 test: ## run tests quickly with the default Python
 	$(PYTEST) --maxfail=1 --disable-warnings
-
 
 dist: ## builds source and wheel package
 	@$(MAKE) clean
