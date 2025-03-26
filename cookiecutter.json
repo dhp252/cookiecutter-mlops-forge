@@ -14,37 +14,37 @@
     "Apache Software License 2.0"
   ],
   "include_mlflow": [
-    "yes",
-    "no"
+    "no",
+    "yes"
   ],
   "include_dvc": [
-    "yes",
-    "no"
+    "no",
+    "yes"
   ],
   "include_fastapi": [
-    "yes",
-    "no"
+    "no",
+    "yes"
   ],
   "include_hydra": [
-    "yes",
-    "no"
+    "no",
+    "yes"
   ],
   "ui_framework": [
+    "none",
     "streamlit",
-    "gradio",
-    "none"
+    "gradio"
   ],
   "data_quality_tool": [
+    "none",
     "great_expectations",
-    "pandera",
-    "none"
+    "pandera"
   ],
   "include_docker": [
-    "yes",
-    "no"
+    "no",
+    "yes"
   ],
   "include_github_actions": [
-    "yes",
-    "no"
+    "no",
+    "yes"
   ]
 }
