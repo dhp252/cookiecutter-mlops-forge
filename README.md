@@ -41,7 +41,7 @@ pip install cookiecutter
 Then generate a new MLOps project:
 
 ```bash
-cookiecutter https://github.com/yourusername/cookiecutter-mlops-template
+cookiecutter https://github.com/dhp252/cookiecutter-mlops-forge
 ```
 
 ## Project Structure
