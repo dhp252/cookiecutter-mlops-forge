@@ -46,6 +46,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     # Development
+    "ipykernel",
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
     "pytest-html>=3.2.0",
