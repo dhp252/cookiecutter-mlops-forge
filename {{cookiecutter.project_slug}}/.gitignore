@@ -72,8 +72,8 @@ ENV/
 /.roomodes
 /.clineignore
 /.clinerules
-/.clinerules/
-/memory-bank
+/.clinerules-*
+/*memory-bank
 
 # Exceptions
 # ----------
