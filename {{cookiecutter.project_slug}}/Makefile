@@ -56,7 +56,6 @@ clean-test:
 	rm -rf htmlcov/
 	rm -rf .pytest_cache
 
-
 clean-env: ## remove all virtualenv artifacts
 	rm -rf .venv
 
@@ -75,8 +74,7 @@ install_uv:
 	@command -v uv >/dev/null 2>&1 || { echo "Installing uv..."; curl -LsSf https://astral.sh/uv/install.sh | sh; }
 	@echo "uv is installed"
 
-
-dev: ## setup python environment with uv (preferred method)
+dev: ## set up python environment with uv (preferred method)
 	@$(MAKE) clean install_uv
 	@echo "Setting up development environment with uv..."
 	$(UV) venv .venv
@@ -85,4 +83,9 @@ dev: ## setup python environment with uv (preferred method)
 	$(VENV_BIN)/pre-commit install
 	@echo "Development environment setup complete!"
 
-# TODO: create a serve
+prod: ## set up python environment for production with uv
+	@$(MAKE) clean install_uv
+	@echo "Setting up production environment with uv..."
+	$(UV) venv .venv
+	$(UV) pip install .
+	@echo "Production environment setup complete!"
