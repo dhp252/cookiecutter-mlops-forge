@@ -41,20 +41,35 @@ def update_roo_system_prompts():
         return
 
     # Detect OS
-    if platform.system() == "Darwin":  # macOS
+    system = platform.system()
+    if system == "Darwin":  # macOS
         os_name = f"macOS {platform.mac_ver()[0]}"
+    elif system == "Windows":  # Windows
+        os_name = f"Windows {platform.release()}"
     else:  # Linux or other
-        os_name = f"{platform.system()} {platform.release()}"
+        os_name = f"{system} {platform.release()}"
 
     # Set shell, home and workspace
-    shell = "bash"  # Hardcoded as in original script
+    if system == "Windows":
+        shell = "powershell"
+    else:
+        shell = "bash"  # Default for Unix-based systems
+
     home_dir = os.path.expanduser("~")
     workspace_dir = PROJECT_DIRECTORY
 
-    # Construct other paths
-    global_settings = os.path.join(home_dir, ".vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_custom_modes.json")
-    mcp_location = os.path.join(home_dir, ".local/share/Roo-Code/MCP")
-    mcp_settings = os.path.join(home_dir, ".vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json")
+    # Construct other paths based on the platform
+    if system == "Windows":
+        # Windows-specific paths
+        vscode_user_dir = os.path.join(home_dir, "AppData", "Roaming", "Code", "User")
+        global_settings = os.path.join(vscode_user_dir, "globalStorage", "rooveterinaryinc.roo-cline", "settings", "cline_custom_modes.json")
+        mcp_location = os.path.join(home_dir, "AppData", "Local", "Roo-Code", "MCP")
+        mcp_settings = os.path.join(vscode_user_dir, "globalStorage", "rooveterinaryinc.roo-cline", "settings", "cline_mcp_settings.json")
+    else:
+        # Unix-based paths (macOS and Linux)
+        global_settings = os.path.join(home_dir, ".vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_custom_modes.json")
+        mcp_location = os.path.join(home_dir, ".local/share/Roo-Code/MCP")
+        mcp_settings = os.path.join(home_dir, ".vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json")
 
     # Find all system prompt files
     for root, _, files in os.walk(roo_dir):
