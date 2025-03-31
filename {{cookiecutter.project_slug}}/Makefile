@@ -78,9 +78,9 @@ dev: ## set up python environment with uv (preferred method)
 	@$(MAKE) clean install_uv
 	@echo "Setting up development environment with uv..."
 	$(UV) venv .venv
-	$(UV) pip install -e ".[dev]"
-	$(UV) pip install pre-commit
-	$(VENV_BIN)/pre-commit install
+	bash -c "source .venv/bin/activate && \
+		uv pip install -e '.[dev]' && \
+		pre-commit install"
 	@echo "Development environment setup complete!"
 
 prod: ## set up python environment for production with uv
@@ -88,4 +88,6 @@ prod: ## set up python environment for production with uv
 	@echo "Setting up production environment with uv..."
 	$(UV) venv .venv
 	$(UV) pip install .
+	bash -c "source .venv/bin/activate && \
+		uv pip install -e ."
 	@echo "Production environment setup complete!"
