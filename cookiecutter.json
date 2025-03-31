@@ -46,5 +46,9 @@
   "include_github_actions": [
     "no",
     "yes"
+  ],
+  "use_roocode": [
+    "no",
+    "yes"
   ]
 }

@@ -2,6 +2,8 @@
 import os
 import shutil
 import subprocess
+import platform
+import re
 
 PROJECT_DIRECTORY = os.path.realpath(os.path.curdir)
 
@@ -18,6 +20,61 @@ def remove_dir(dirpath):
     full_path = os.path.join(PROJECT_DIRECTORY, dirpath)
     if os.path.exists(full_path):
         shutil.rmtree(full_path)
+
+
+def replace_in_file(file_path, pattern, replacement):
+    """Replace a pattern in a file with a replacement string."""
+    with open(file_path, 'r') as file:
+        file_content = file.read()
+
+    file_content = re.sub(pattern, replacement, file_content)
+
+    with open(file_path, 'w') as file:
+        file.write(file_content)
+
+
+def update_roo_system_prompts():
+    """Update the Roo system prompt files with runtime values."""
+    roo_dir = os.path.join(PROJECT_DIRECTORY, ".roo")
+    if not os.path.exists(roo_dir):
+        print("No .roo directory found. Skipping system prompt updates.")
+        return
+
+    # Detect OS
+    if platform.system() == "Darwin":  # macOS
+        os_name = f"macOS {platform.mac_ver()[0]}"
+    else:  # Linux or other
+        os_name = f"{platform.system()} {platform.release()}"
+
+    # Set shell, home and workspace
+    shell = "bash"  # Hardcoded as in original script
+    home_dir = os.path.expanduser("~")
+    workspace_dir = PROJECT_DIRECTORY
+
+    # Construct other paths
+    global_settings = os.path.join(home_dir, ".vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_custom_modes.json")
+    mcp_location = os.path.join(home_dir, ".local/share/Roo-Code/MCP")
+    mcp_settings = os.path.join(home_dir, ".vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json")
+
+    # Find all system prompt files
+    for root, _, files in os.walk(roo_dir):
+        for file in files:
+            if file.startswith("system-prompt-"):
+                file_path = os.path.join(root, file)
+                print(f"Updating: {file_path}")
+
+                # Basic replacements
+                replace_in_file(file_path, r'os: "OS_PLACEHOLDER"', f'os: "{os_name}"')
+                replace_in_file(file_path, r'shell: "SHELL_PLACEHOLDER"', f'shell: "{shell}"')
+                replace_in_file(file_path, r'home_directory: "HOME_PLACEHOLDER"', f'home_directory: "{home_dir}"')
+                replace_in_file(file_path, r'working_directory: "WORKSPACE_PLACEHOLDER"', f'working_directory: "{workspace_dir}"')
+
+                # Complex path replacements
+                replace_in_file(file_path, r'location: "MCP_LOCATION_PLACEHOLDER"', f'location: "{mcp_location}"')
+                replace_in_file(file_path, r'config_path: "MCP_SETTINGS_PLACEHOLDER"', f'config_path: "{mcp_settings}"')
+                replace_in_file(file_path, r'GLOBAL_SETTINGS_PLACEHOLDER', global_settings)
+
+                print(f"Completed: {file_path}")
 
 
 if __name__ == "__main__":
@@ -195,6 +252,35 @@ if __name__ == "__main__":
                 # For now, we're just removing these files when Hydra is disabled
                 # A more complete solution would be to provide alternative versions without Hydra
                 remove_file(file)
+
+    # Handle RooCode CinosFlow option
+    if "{{ cookiecutter.use_roocode }}" != "yes":
+        # Remove .roo directory if not using RooCode CinosFlow
+        if os.path.exists(os.path.join(PROJECT_DIRECTORY, ".roo")):
+            remove_dir(".roo")
+
+        # Remove other RooCode related files
+        roocode_files = []
+
+        # Find and remove all .clinerules* files
+        for file in os.listdir(PROJECT_DIRECTORY):
+            if file.startswith(".clinerules"):
+                roocode_files.append(file)
+
+        # Add other specific files
+        roocode_files.extend([".rooignore", ".roomodes"])
+
+        # Remove all identified files
+        for file in roocode_files:
+            if os.path.exists(os.path.join(PROJECT_DIRECTORY, file)):
+                remove_file(file)
+    else:
+        # Update the Roo system prompt files with runtime values if using CinosFlow
+        update_roo_system_prompts()
+
+    # Remove insert-variables.sh as it's no longer needed
+    if os.path.exists(os.path.join(PROJECT_DIRECTORY, "insert-variables.sh")):
+        remove_file("insert-variables.sh")
 
     # Initialize git repository
     try:
