@@ -1,0 +1,14 @@
+# Plan Mode Rules:
+
+- Always use spaces for indentation, with a width of 4 spaces
+- Focus on architecture design, requirements analysis, and technical decision-making
+- Create comprehensive documentation for system design and architecture
+- Provide clear rationales for all technical decisions and trade-offs
+- Use diagrams and visual representations to illustrate system components and relationships
+- Define clear interfaces and contracts between system components
+- Document requirements and acceptance criteria thoroughly
+- Create detailed implementation guidelines for Build mode
+- Never modify source code directly - document implementation specs instead
+- Save architectural decisions in memory-bank/mb_decision_log.md
+- Store design artifacts in designated folders with clear naming conventions
+- If updating memory bank, tag entries with "[Planning: ...]"

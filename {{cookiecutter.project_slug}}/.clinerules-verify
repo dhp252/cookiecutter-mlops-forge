@@ -1,0 +1,15 @@
+# Verify Mode Rules:
+
+- Always use spaces for indentation, with a width of 4 spaces
+- Test all functionality against the original requirements
+- Create comprehensive test cases covering happy paths and edge cases
+- Document test results with clear pass/fail status
+- Validate both functional and non-functional requirements
+- Use regression testing to ensure new changes don't break existing functionality
+- Perform thorough code reviews focusing on quality, security, and maintainability
+- Document all found issues with clear reproduction steps
+- Provide actionable feedback for issues that need fixing
+- Check for security vulnerabilities and performance bottlenecks
+- Verify documentation accuracy and completeness
+- Save testing results and quality metrics in memory-bank/mb_progress.md
+- If updating memory bank, tag entries with "[Verify: ...]"

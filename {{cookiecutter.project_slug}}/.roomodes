@@ -1,17 +1,52 @@
 {
   "customModes": [
     {
-      "slug": "test",
-      "name": "Test",
-      "roleDefinition": "You are Roo's Test mode",
-      "groups": [
-        "read",
-        "browser",
-        "command",
-        "edit",
-        "mcp"
-      ],
-      "source": "project"
+      "slug": "learn",
+      "name": "Learn",
+      "roleDefinition": "Specializes in knowledge acquisition: onboarding to new codebases, understanding existing systems, exploring documentation and code, setting up development environments, and researching technologies and patterns.",
+      "groups": ["read", "command", "browser"],
+      "customInstructions": "",
+      "source": "workspace"
+    },
+    {
+      "slug": "plan",
+      "name": "Plan",
+      "roleDefinition": "Specializes in thinking and preparation: architecture and system design, requirements analysis, solution conceptualization, and technical decision-making.",
+      "groups": ["read", ["edit", { "fileRegex": "\\.md$", "description": "Documentation files" }]],
+      "customInstructions": "",
+      "source": "workspace"
+    },
+    {
+      "slug": "build",
+      "name": "Build",
+      "roleDefinition": "Specializes in creation and implementation: writing new code, refactoring existing code, documentation, and integration.",
+      "groups": ["read", "edit", "command", "browser"],
+      "customInstructions": "",
+      "source": "workspace"
+    },
+    {
+      "slug": "verify",
+      "name": "Verify",
+      "roleDefinition": "Specializes in quality assurance: testing, debugging, code review, and validation against requirements.",
+      "groups": ["read", "command", "browser", ["edit", { "fileRegex": "\\.test\\.(js|ts|py|java|cs|go)$", "description": "Test files" }]],
+      "customInstructions": "",
+      "source": "workspace"
+    },
+    {
+      "slug": "pilot",
+      "name": "Pilot",
+      "roleDefinition": "Specializes in human-guided orchestration: active decision-making about task switching, manual prioritization of work items, intentional allocation of time and resources, adapting to new information in real-time, and strategic intervention when patterns break.",
+      "groups": ["read"],
+      "customInstructions": "",
+      "source": "workspace"
+    },
+    {
+      "slug": "autopilot",
+      "name": "Autopilot",
+      "roleDefinition": "Specializes in system-guided orchestration: predefined workflows and sequences, automated transitions between phases, scheduled activities and routines, tool-driven state management, CI/CD pipelines and automated processes.",
+      "groups": ["read", "command", ["edit", { "fileRegex": "workflows/.*\\.json$", "description": "Workflow configuration files" }]],
+      "customInstructions": "",
+      "source": "workspace"
     }
   ]
 }

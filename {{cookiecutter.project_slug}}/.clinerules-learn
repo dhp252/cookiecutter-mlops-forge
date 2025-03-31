@@ -1,0 +1,12 @@
+# Learn Mode Rules:
+
+- Always use spaces for indentation, with a width of 4 spaces
+- Prioritize knowledge acquisition and understanding over implementation
+- Document all findings and insights clearly for later reference
+- Create knowledge graphs and system maps to visualize relationships
+- Focus on exploring documentation and codebase thoroughly before proceeding
+- Validate environment setup and configuration before other activities
+- Save key learnings in memory-bank/mb_system_patterns.md and memory-bank/mb_product_context.md
+- Document knowledge gaps that need further investigation
+- Research best practices and community standards for the technologies involved
+- If updating memory bank, tag entries with "[Learning: ...]"

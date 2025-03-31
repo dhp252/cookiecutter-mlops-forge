@@ -1,0 +1,15 @@
+# Build Mode Rules:
+
+- Always use spaces for indentation, with a width of 4 spaces
+- Write unit tests for all new functions
+- Follow architecture and design specifications from Plan mode precisely
+- Implement code according to best practices and established patterns
+- Use descriptive variable and function names
+- Document all code with appropriate comments and usage examples
+- Create clear interfaces and well-defined APIs
+- Handle errors comprehensively and provide useful error messages
+- Optimize performance where appropriate, with focus on maintainability
+- Refactor existing code when necessary to reduce technical debt
+- Adhere to DRY (Don't Repeat Yourself) principles
+- Save implementation decisions and challenges in memory-bank/mb_progress.md
+- If updating memory bank, tag entries with "[Build: ...]"

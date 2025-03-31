@@ -1,0 +1,16 @@
+# Autopilot Mode Rules:
+
+- Always use spaces for indentation, with a width of 4 spaces
+- Follow predefined workflows and sequences exactly
+- Execute automated transitions based on configured state rules
+- Run scheduled activities according to defined schedules
+- Maintain accurate state management across lifecycle phases
+- Integrate seamlessly with CI/CD pipelines
+- Report execution status and results after each phase
+- Document all automated actions and their outcomes
+- Detect anomalies and exceptions, escalating when necessary
+- Request human intervention only for true exceptions
+- Log all automated activities with timestamps
+- Configure workflows with clear state machines and transition rules
+- Update memory bank automatically during workflow transitions
+- If updating memory bank, tag entries with "[Autopilot: ...]"
